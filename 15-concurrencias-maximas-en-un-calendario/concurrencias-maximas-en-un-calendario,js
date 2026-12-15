@@ -1,0 +1,21 @@
+function getMaxConcurrentEvents(eventos) {
+  let horas = [];
+  let max = 0;
+  let contador = 0;
+
+  for (const { inicio, fin } of eventos) {
+    horas.push({tiempo: inicio, cambio: 1}); 
+    horas.push({tiempo: fin, cambio: -1}); 
+  }
+  
+  //Si dos puntos coinciden, el fin (-1) va antes que el inicio (1),
+  // así un evento que termina justo cuando otro empieza no cuenta como simultáneo.
+  horas.sort((a, b) => a.tiempo - b.tiempo || a.cambio - b.cambio);
+
+  for(const {cambio} of horas){
+    contador += cambio;
+    max = Math.max(max, contador);
+  }
+  
+  return max;
+}
